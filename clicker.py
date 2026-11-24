@@ -12,6 +12,7 @@ import time
 
 from evdev import UInput, ecodes
 
+totalBeats = 0
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -60,9 +61,10 @@ def main():
                 keyboard.syn()
 
                 next_press += args.interval
+                totalBeats += 1
                 time.sleep(max(0, next_press - time.monotonic()))
     except KeyboardInterrupt:
-        print("\nStopped.")
+        print(f"\nStopped. You gained: {totalBeats} on your bongo.")
 
 
 if __name__ == "__main__":
