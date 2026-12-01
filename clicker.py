@@ -12,8 +12,9 @@ import time
 
 from evdev import UInput, ecodes
 
-
 def main():
+    times = 0
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--key",
@@ -60,10 +61,10 @@ def main():
                 keyboard.syn()
 
                 next_press += args.interval
+                times += 1
                 time.sleep(max(0, next_press - time.monotonic()))
     except KeyboardInterrupt:
-        print("\nStopped.")
-
+        print(f"\nStopped. You gained: {times} bongos.")
 
 if __name__ == "__main__":
     main()
